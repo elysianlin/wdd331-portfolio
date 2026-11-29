@@ -43,7 +43,8 @@ deployment.
 - [Scroll Snap Carousel](unit-4/advanced/snap-carousel.html)
 - [Container Query Demo](unit-4/advanced/container-demo.html)
 - [Sticky Section Headers](unit-4/advanced/sticky-demo.html)
-
+- [Resume](resume.html) — screen and print styles (`css/components/print.css`)
+- [Contact](contact.html) — styled form with `accent-color` and `field-sizing`
 
 ## Typography
 
