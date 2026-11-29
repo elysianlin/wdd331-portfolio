@@ -45,6 +45,7 @@ deployment.
 - [Sticky Section Headers](unit-4/advanced/sticky-demo.html)
 - [Resume](resume.html) — screen and print styles (`css/components/print.css`)
 - [Contact](contact.html) — styled form with `accent-color` and `field-sizing`
+- [Meaningful Motion](unit-6/motion/index.html)
 
 ## Typography
 
