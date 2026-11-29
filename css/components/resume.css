@@ -1,0 +1,77 @@
+.resume-header {
+  max-width: 48rem;
+  margin: var(--spacing-md) auto 0;
+  padding: var(--spacing-lg);
+  background: var(--color-accent);
+  color: var(--header-text);
+  border-radius: var(--radius-lg);
+
+  h1 {
+    color: inherit;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-caption);
+  }
+}
+
+.resume {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+
+  section {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  h2 {
+    font-size: var(--font-size-heading-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 2px solid var(--color-border-strong);
+  }
+
+  .entry {
+    margin-bottom: var(--spacing-md);
+
+    h3 {
+      font-size: var(--font-size-heading-sm);
+    }
+
+    .meta {
+      color: var(--color-text-muted);
+      font-size: var(--font-size-caption);
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: var(--spacing-lg);
+      margin-top: var(--spacing-xs);
+    }
+  }
+}
+
+.resume .skills {
+  display: grid;
+  gap: var(--spacing-sm);
+
+  div {
+    break-inside: avoid;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+}

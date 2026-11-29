@@ -17,3 +17,7 @@
 
 
 @import url('utilities/utilities.css') layer(utilities);
+
+@import url('components/resume.css') layer(components);
+@import url('components/forms.css') layer(components);
+@import url('components/print.css') layer(components);

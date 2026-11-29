@@ -1,0 +1,64 @@
+@media print {
+  /* Layer order wins over the dark-mode selectors in tokens, so paper is always light */
+  html,
+  html:has(input[name='theme-preference']:checked) {
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 0.75in;
+  }
+
+  /* Hide chrome with no purpose on paper */
+  .site-nav,
+  .theme-menu {
+    display: none;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: #000;
+    background: #fff;
+  }
+
+  h1 { font-size: 24pt; }
+  h2 { font-size: 14pt; break-after: avoid; }
+  h3 { font-size: 12pt; break-after: avoid; }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .resume-header,
+  .resume {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* The brand band carries meaning, so keep its color */
+  .resume-header {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border-radius: 0;
+  }
+
+  /* Keep each entry on one page */
+  .entry {
+    break-inside: avoid;
+  }
+
+  /* Surface link URLs */
+  a[href]:not([href^="#"])::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    word-break: break-all;
+  }
+
+  /* mailto links show the address already, so skip them */
+  a[href^="mailto:"]::after {
+    content: none;
+  }
+}
