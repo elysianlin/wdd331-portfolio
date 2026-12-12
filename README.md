@@ -47,6 +47,7 @@ deployment.
 - [Contact](contact.html) — styled form with `accent-color` and `field-sizing`
 - [Meaningful Motion](unit-6/motion/index.html)
 - [Accessible SVG Icon System](resume.html) — inline Lucide sprite (`css/components/icons.css`)
+- [Unofficial BYU-Idaho Homepage](unit-7/reimagined-home/index.html) — Unit 7 capstone, student coursework
 
 ## Typography
 

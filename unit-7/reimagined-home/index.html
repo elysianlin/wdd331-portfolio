@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unofficial BYU-Idaho Homepage (Student Project)</title>
+  <meta name="description" content="A student coursework recreation of a university landing page for WDD 331R. Not the official BYU-Idaho website.">
+  <script src="../../js/theme-preference.js"></script>
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body class="byui-home" id="top">
+  <!-- Hidden Lucide sprite (ISC license) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <symbol id="icon-graduation-cap" viewBox="0 0 24 24">
+      <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+      <path d="M22 10v6" />
+      <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+    </symbol>
+    <symbol id="icon-building-2" viewBox="0 0 24 24">
+      <path d="M10 12h4" />
+      <path d="M10 8h4" />
+      <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+      <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
+      <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+    </symbol>
+    <symbol id="icon-book-open" viewBox="0 0 24 24">
+      <path d="M12 5v16" />
+      <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
+    </symbol>
+    <symbol id="icon-newspaper" viewBox="0 0 24 24">
+      <path d="M15 18h-5" />
+      <path d="M18 14h-8" />
+      <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+      <rect width="8" height="4" x="10" y="6" rx="1" />
+    </symbol>
+    <symbol id="icon-calendar-days" viewBox="0 0 24 24">
+      <path d="M8 2v3" />
+      <path d="M16 2v3" />
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18" />
+      <path d="M8 13h.01" />
+      <path d="M12 13h.01" />
+      <path d="M16 13h.01" />
+      <path d="M8 17h.01" />
+      <path d="M12 17h.01" />
+      <path d="M16 17h.01" />
+    </symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="icon-external-link" viewBox="0 0 24 24">
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Student-work label, always visible at the top of the page -->
+  <div class="student-banner" role="note">
+    <p>
+      <strong>Student coursework.</strong>
+      An unofficial recreation for WDD 331R Advanced CSS. This is not the official BYU&ndash;Idaho website.
+      <a href="https://www.byui.edu/">Visit the official site <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-external-link"></use></svg></a>
+    </p>
+  </div>
+
+  <header class="site-header">
+    <nav class="primary-nav" aria-label="Primary">
+      <!-- Text wordmark only. Official logo artwork is not redrawn here; see the report. -->
+      <a class="wordmark" href="#top">
+        <span class="wordmark-name">BYU&ndash;Idaho</span>
+        <span class="wordmark-tag">Unofficial student page</span>
+      </a>
+      <ul class="primary-links">
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#student-life">Student Life</a></li>
+        <li><a href="#contact">About this page</a></li>
+      </ul>
+      <details class="theme-menu">
+        <summary class="theme-control">
+          <span class="visually-hidden">Color scheme</span>
+        </summary>
+        <div class="theme-extra" role="group" aria-label="Choose color scheme">
+          <label class="theme-control theme-pick" data-theme-pick="light">
+            <input name="theme-preference" type="radio" value="light">
+            <span aria-hidden="true">&#9788;&#65039;</span>
+            <span class="visually-hidden">Light</span>
+          </label>
+          <label class="theme-control theme-pick" data-theme-pick="system">
+            <input name="theme-preference" type="radio" value="system">
+            <span aria-hidden="true">&#9881;&#65039;</span>
+            <span class="visually-hidden">System default</span>
+          </label>
+          <label class="theme-control theme-pick" data-theme-pick="dark">
+            <input name="theme-preference" type="radio" value="dark">
+            <span aria-hidden="true">&#127766;</span>
+            <span class="visually-hidden">Dark</span>
+          </label>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Rexburg, Idaho</p>
+          <h1 id="hero-title">Christ-Centered. Student-Focused.</h1>
+          <p class="lede">
+            A learning community built around faith, leadership, and affordable education.
+            This page rebuilds the idea of a university landing page as a CSS exercise.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#admissions">Apply now <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+            <a class="btn btn-outline" href="#academics">Explore majors</a>
+          </div>
+        </div>
+        <aside class="hero-facts" aria-label="At a glance">
+          <dl>
+            <div>
+              <dt>Graduates who would choose BYU&ndash;Idaho again</dt>
+              <dd>93%</dd>
+            </div>
+            <div>
+              <dt>On-campus students</dt>
+              <dd>34,000</dd>
+            </div>
+            <div>
+              <dt>Degrees to explore</dt>
+              <dd>100+</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BAND 1: Academics (subgrid cards) -->
+    <section class="band" id="academics" aria-labelledby="academics-title">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="academics-title">Find your path</h2>
+          <p>Start with what you want to study, then see how the colleges and the catalog fit together.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-head"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-graduation-cap"></use></svg><h3>Explore majors</h3></div>
+            <p>More than 100 degrees across many fields, so there is room to follow what you are curious about.</p>
+            <a href="#academics">See majors <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+          </article>
+          <article class="card">
+            <div class="card-head"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-building-2"></use></svg><h3>Colleges and departments</h3></div>
+            <p>Meet the colleges that organize programs, faculty, and the support students use every week.</p>
+            <a href="#academics">Browse colleges <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+          </article>
+          <article class="card">
+            <div class="card-head"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-book-open"></use></svg><h3>Academic catalog</h3></div>
+            <p>Courses, requirements, and program details in one place, so planning a semester is less guesswork.</p>
+            <a href="#academics">Open the catalog <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: Admissions (named grid areas) -->
+    <section class="band band-alt" id="admissions" aria-labelledby="admissions-title">
+      <div class="wrap admissions-grid">
+        <div class="admissions-intro">
+          <h2 id="admissions-title">Ready when you are</h2>
+          <p>Applying is a few clear steps. Scholarships and financial aid are part of the same conversation, not an afterthought.</p>
+          <a class="btn btn-primary" href="#admissions">Start an application <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
+        <ol class="steps">
+          <li><p><strong>Apply.</strong> Create your application and submit it online.</p></li>
+          <li><p><strong>Look at scholarships.</strong> See what is available to incoming and current students.</p></li>
+          <li><p><strong>Plan your aid.</strong> Compare loans, grants, and the return on your investment.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BAND 3: Student life (container-query stories) -->
+    <section class="band" id="student-life" aria-labelledby="life-title">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 id="life-title">Life around campus</h2>
+          <p>News, devotionals, and the town students call home.</p>
+        </div>
+        <div class="stories">
+          <div class="story-slot story-slot--wide">
+            <article class="story">
+              <div class="story-media" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-newspaper"></use></svg></div>
+              <div class="story-body">
+                <h3>News at BYU&ndash;Idaho</h3>
+                <p>Announcements and stories from across the university. This card lays out sideways when it has room and stacks when it does not.</p>
+                <a href="#student-life">Read the latest <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+          </div>
+          <div class="story-slot">
+            <article class="story">
+              <div class="story-media" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-calendar-days"></use></svg></div>
+              <div class="story-body">
+                <h3>Weekly devotionals</h3>
+                <p>Watch or listen to messages shared each week.</p>
+                <a href="#student-life">See the schedule <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+          </div>
+          <div class="story-slot">
+            <article class="story">
+              <div class="story-media" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-map-pin"></use></svg></div>
+              <div class="story-body">
+                <h3>The Rexburg area</h3>
+                <p>Natural beauty and local history close to campus.</p>
+                <a href="#student-life">Explore the area <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+      <section aria-labelledby="footer-about">
+        <h2 id="footer-about">About this page</h2>
+        <p>
+          A student project for WDD 331R Advanced CSS. It rebuilds the idea of a public university landing page.
+          It is not affiliated with, endorsed by, or published by BYU&ndash;Idaho.
+        </p>
+      </section>
+      <nav aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#student-life">Student Life</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Official BYU-Idaho links">
+        <h2>Official sources</h2>
+        <ul>
+          <li><a href="https://www.byui.edu/">byui.edu <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-external-link"></use></svg></a></li>
+          <li><a href="https://www.byui.edu/branding/">Branding guide <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-external-link"></use></svg></a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="../../index.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg> Back to my portfolio</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-legal wrap">
+      &copy; 2026 Elysian Lin. Student work only. BYU&ndash;Idaho names and marks belong to BYU&ndash;Idaho.
+    </p>
+  </footer>
+</body>
+</html>

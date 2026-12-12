@@ -1,0 +1,89 @@
+/* Hero: Brand Blue gradient, headline, actions, and a glass facts panel. */
+.home-hero {
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: #ffffff;
+  padding-block: clamp(2.5rem, 8vw, 5.5rem);
+  --focus-ring: #ffffff;
+  --btn-outline-color: #ffffff;
+  --btn-outline-hover-text: var(--byui-blue-deep);
+
+  h1 {
+    color: #ffffff;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+
+  p {
+    color: #ffffff;
+  }
+
+  .btn-primary {
+    background: #ffffff;
+    color: var(--byui-blue-deep);
+
+    &:hover {
+      background: #e9f2f9;
+      color: var(--byui-blue-deep);
+    }
+  }
+}
+
+.eyebrow {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 36rem;
+  margin-block: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+/* Visual effects from Unit 3: backdrop blur over a darkened tint. */
+.hero-facts {
+  padding: var(--spacing-lg);
+  background: color-mix(in srgb, #000000 22%, transparent);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid color-mix(in srgb, #ffffff 30%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+
+  dl {
+    display: grid;
+    gap: var(--spacing-md);
+  }
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-heading-lg);
+    line-height: 1.1;
+  }
+
+  dt {
+    font-size: var(--font-size-caption);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .hero-facts {
+    background: var(--hero-to);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

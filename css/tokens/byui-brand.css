@@ -1,0 +1,62 @@
+/* Brand tokens for the unofficial BYU-Idaho homepage (scoped to .byui-home).
+   Source: byui.edu/branding/color-guide. Brand Blue is #006EB6 (Pantone 300).
+   Official neutrals: black #000000, white #FFFFFF, gray #949598.
+   Type leeway: official fonts are Acumin and Minion (licensed through Adobe
+   Fonts). Source Sans 3 and Crimson Pro are web-hosted look-alikes, with Arial
+   (an approved everyday face) as the fallback. */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap') layer(tokens);
+
+.byui-home {
+  /* ---- Seeds: the official palette ---- */
+  --byui-blue: #006eb6;
+  --byui-gray: #949598;
+
+  /* ---- Derived from the seeds ---- */
+  --byui-blue-deep: color-mix(in oklch, var(--byui-blue) 55%, black);
+  --byui-blue-tint: color-mix(in oklch, var(--byui-blue) 62%, white);
+
+  /* ---- Type ---- */
+  --font-family-heading: "Crimson Pro", "Minion Pro", Georgia, "Times New Roman", serif;
+  --font-family-body: "Acumin Pro", "Source Sans 3", Arial, sans-serif;
+
+  /* ---- Semantic tokens (same names the rest of the site uses) ---- */
+  --color-bg: light-dark(#ffffff, #0e0f10);
+  --color-surface: light-dark(color-mix(in srgb, var(--byui-gray) 12%, white), #1a1c1e);
+  --color-text: light-dark(#000000, #f1f2f3);
+  /* Official gray fails contrast as text on white (3.0:1), so text uses a darkened mix. */
+  --color-text-muted: light-dark(color-mix(in srgb, var(--byui-gray) 55%, black), #b9babc);
+  --color-border: light-dark(color-mix(in srgb, var(--byui-gray) 45%, white), #34373a);
+  --color-border-strong: light-dark(var(--byui-gray), #4a4d50);
+
+  /* DARK-MODE CHOICE: Brand Blue is 3.6:1 on the dark page, too low for text.
+     In dark mode every blue accent lifts to a lighter tint of the same hue
+     (6.9:1), and Brand Blue itself stays only as a fill behind white text (5.4:1). */
+  --color-accent: light-dark(var(--byui-blue), var(--byui-blue-tint));
+  --color-accent-hover: light-dark(var(--byui-blue-deep), color-mix(in oklch, var(--byui-blue) 40%, white));
+  --color-primary: var(--color-accent);
+  --color-link: var(--color-accent);
+  --color-link-hover: var(--color-accent-hover);
+  --color-focus: light-dark(var(--byui-blue-deep), var(--byui-blue-tint));
+  --color-tag-bg: light-dark(color-mix(in srgb, var(--byui-blue) 12%, white), color-mix(in srgb, var(--byui-blue) 35%, #1a1c1e));
+  --color-tag-text: light-dark(var(--byui-blue-deep), #dcecf7);
+
+  /* Filled surfaces keep Brand Blue in both themes, with white text on top. */
+  --color-fill: var(--byui-blue);
+  --color-on-fill: #ffffff;
+  --hero-from: light-dark(var(--byui-blue), var(--byui-blue-deep));
+  --hero-to: light-dark(color-mix(in oklch, var(--byui-blue) 72%, black), #05121c);
+
+  /* ---- Header chrome (the shared nav component reads these) ---- */
+  --header-bg: var(--byui-blue);
+  --header-text: #ffffff;
+  --theme-toggle-bg: color-mix(in srgb, var(--header-text) 20%, var(--header-bg));
+  --theme-toggle-border: color-mix(in srgb, var(--header-text) 40%, var(--header-bg));
+  --theme-toggle-bg-hover: color-mix(in srgb, var(--header-text) 30%, var(--header-bg));
+  --theme-toggle-border-hover: color-mix(in srgb, var(--header-text) 55%, var(--header-bg));
+
+  --shadow-color: light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.55));
+  /* Shadow stacks are resolved at :root, so rebuild them with this page's shadow color. */
+  --shadow-card: 0 1px 2px var(--shadow-color), 0 8px 16px -10px var(--shadow-color);
+  --shadow-elevated: 0 4px 6px -2px var(--shadow-color), 0 12px 24px -8px var(--shadow-color), 0 2px 4px -1px var(--shadow-color);
+  accent-color: var(--color-accent);
+}

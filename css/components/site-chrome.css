@@ -1,0 +1,143 @@
+/* Icons on this page follow the text color of their parent, as the sprite intends. */
+.byui-home .icon {
+  color: inherit;
+}
+
+/* Student banner, skip link, wordmark, primary nav tweaks, and footer. */
+.skip-link {
+  position: absolute;
+  left: var(--spacing-md);
+  top: var(--spacing-sm);
+  z-index: 100;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-focus);
+  border-radius: var(--radius-sm);
+  transform: translateY(-300%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+.student-banner {
+  background: light-dark(#000000, #1a1c1e);
+  color: #ffffff;
+  font-size: var(--font-size-caption);
+
+  p {
+    width: min(100% - 2 * var(--spacing-md), var(--wrap-max));
+    margin-inline: auto;
+    padding-block: var(--spacing-sm);
+    color: inherit;
+  }
+
+  a {
+    color: #ffffff;
+    text-underline-offset: 0.2em;
+
+    &:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* The shared nav component, aligned to the page width. */
+.primary-nav {
+  padding-inline: max(var(--spacing-md), calc((100% - var(--wrap-max)) / 2));
+  border-bottom: 0;
+  column-gap: var(--spacing-lg);
+
+  .wordmark {
+    display: grid;
+    margin-right: auto;
+    line-height: 1.1;
+  }
+
+  .wordmark-name {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-heading-sm);
+    font-weight: 600;
+  }
+
+  .wordmark-tag {
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Phones: links drop to their own row under the wordmark and toggle. */
+  .primary-links {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 48rem) {
+  .primary-nav .primary-links {
+    order: 0;
+    flex: 0 1 auto;
+  }
+  .primary-nav .wordmark {
+    margin-right: 0;
+  }
+  .primary-nav .primary-links {
+    margin-left: auto;
+  }
+}
+
+.site-footer {
+  background: #000000;
+  color: #ffffff;
+  border-top: 1px solid var(--color-border-strong);
+  --focus-ring: #ffffff;
+
+  h2 {
+    margin: 0 0 var(--spacing-sm);
+    font-size: var(--font-size-body);
+    font-family: var(--font-family-body);
+    font-weight: var(--font-weight-bold);
+    color: #ffffff;
+  }
+
+  p {
+    color: #d6d7d8;
+    font-size: var(--font-size-caption);
+  }
+
+  /* The shared nav rule styles every <nav> as the blue bar; undo that here. */
+  nav {
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    ul {
+      display: grid;
+      gap: var(--spacing-sm);
+    }
+
+    a {
+      color: #ffffff;
+      font-weight: 400;
+      font-size: var(--font-size-caption);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      &:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  .footer-legal {
+    padding-block: var(--spacing-md);
+    border-top: 1px solid #3a3c3e;
+    font-size: var(--font-size-xs);
+    color: #c4c5c7;
+  }
+}
