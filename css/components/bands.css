@@ -1,0 +1,155 @@
+/* Content bands: academics cards (subgrid), admissions steps, and stories
+   (container query). Cards reuse the shared .card from cards.css. */
+.band-alt {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+/* ---- Academics: three-row subgrid card ---- */
+.feature-grid .card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: var(--spacing-sm);
+  background: var(--color-bg);
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-heading-md);
+    color: var(--color-accent);
+
+    h3 {
+      font-size: var(--font-size-heading-sm);
+    }
+  }
+
+  a {
+    align-self: end;
+    justify-self: start;
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* Fallback: without subgrid, cards fall back to a simple flex column. */
+@supports not (grid-template-rows: subgrid) {
+  .feature-grid .card {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ---- Admissions: numbered steps with a CSS counter ---- */
+.admissions-intro {
+  display: grid;
+  gap: var(--spacing-md);
+  justify-items: start;
+}
+
+.steps {
+  display: grid;
+  gap: var(--spacing-md);
+  counter-reset: step;
+  list-style: none;
+
+  li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--spacing-md);
+    align-items: start;
+    padding: var(--spacing-md);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    p {
+      margin: 0;
+    }
+
+    &::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: var(--color-fill);
+      color: var(--color-on-fill);
+      border-radius: 50%;
+      font-weight: var(--font-weight-bold);
+    }
+  }
+}
+
+/* ---- Student life: container query on the story card ---- */
+.story-slot {
+  container: story / inline-size;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  height: 100%;
+}
+
+.story-media {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: #ffffff;
+  font-size: 2.5rem;
+}
+
+.story-body {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+
+  h3 {
+    font-size: var(--font-size-heading-sm);
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+
+  a {
+    font-weight: var(--font-weight-bold);
+    justify-self: start;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@container story (min-width: 34rem) {
+  .story {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .story-media {
+    min-height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .feature-grid .card,
+  .story {
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-elevated);
+    }
+  }
+}

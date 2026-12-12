@@ -1,0 +1,87 @@
+/* Page structure for the unofficial homepage. Everything is scoped to
+   .byui-home so the shared layout in primary.css stays untouched. */
+.byui-home {
+  --wrap-max: 72rem;
+
+  /* Full-bleed bands: undo the shared 64rem limits on these landmarks. */
+  main,
+  .site-header,
+  .site-footer {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wrap {
+    width: min(100% - 2 * var(--spacing-md), var(--wrap-max));
+    margin-inline: auto;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  gap: var(--spacing-xl);
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 56rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.band {
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+  scroll-margin-top: var(--spacing-md);
+}
+
+.band-head {
+  max-width: 40rem;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Subgrid: titles, text, and links line up across cards in the same row. */
+.feature-grid {
+  display: grid;
+  gap: var(--spacing-md) var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+/* Named grid areas: copy and steps swap from stacked to side by side. */
+.admissions-grid {
+  display: grid;
+  gap: var(--spacing-xl);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "intro"
+    "steps";
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .admissions-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "intro steps";
+  }
+}
+
+.admissions-intro { grid-area: intro; }
+.steps { grid-area: steps; }
+
+.stories {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+}
+
+.story-slot--wide {
+  grid-column: 1 / -1;
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--spacing-xl);
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  padding-block: var(--spacing-xl);
+}

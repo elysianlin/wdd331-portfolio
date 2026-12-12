@@ -22,6 +22,9 @@
   --font-size-3xl: clamp(2.0736rem, 1.951rem  + 0.613vw,  2.4414rem);
   --font-size-4xl: clamp(2.4883rem, 2.3005rem + 0.9391vw, 3.0518rem);
 
+  /* ---- Weights ---- */
+  --font-weight-bold: 700;
+
   /* ---- Line heights, tuned by role ---- */
   --line-height-body: 1.6;
   --line-height-heading: 1.2;
@@ -38,12 +41,6 @@
   /* ---- Legacy names ---- */
   --font-size-base: var(--font-size-body);
   --font-family-sans: var(--font-family-body);
-  /* These three assume a 62.5% root size (1rem = 10px). This site keeps the
-     browser default, so body text still uses --font-size-base below. */
-  --font-size-sm: 1.4rem;
-  --font-size-md: 1.6rem;
-  --font-size-lg: 1.8rem;
-
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
